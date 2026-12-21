@@ -34,7 +34,8 @@ Git & GitHub| Version control
 📁 Project Structure
 
 SecureSpend/
-│
+├── database/
+|   └── schema.sql
 ├── app.py
 ├── config.py
 ├── test_db.py
