@@ -22,22 +22,25 @@ SecureSpend is a web-based personal finance management application built using P
 # Application Screenshots
 
 🔐 Login Page
-![Login Page](screenshots/login.png)
+![Login Page](login.png)
 
 📊 Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](dashboard.png)
 
 💰 Income Management
-![Income Management](screenshots/income.png)
+![Income Management](income.png)
 
 💸 Expense Management
-![Expense Management](screenshots/expenses.png)
+![Expense Management](expenses.png)
 
 📈 Financial Analytics
-![Analytics](screenshots/analytics.png)
+![Analytics](analytics.png)
 
 ⚙️ Settings
-![Settings](screenshots/settings.png)
+![Settings](settings.png)
+
+🔒 Account Management
+![Accounts](account.png)
 
 🛠️ Technologies Used
 
