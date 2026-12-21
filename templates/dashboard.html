@@ -66,44 +66,51 @@
 
 
         <!-- Recent Transactions -->
-        <section class="transactions">
+<section class="transactions">
 
-            <h2>Recent Transactions</h2>
+    <h2>Recent Transactions</h2>
 
-            <div class="transaction-row">
-                <span>{% if recent_transactions %}
+    <div class="transaction-list">
 
-    {% for transaction in recent_transactions %}
-    <div class="transaction-item">
+        {% if recent_transactions %}
 
-        <div>
-            <h4>{{ transaction.category }}</h4>
+            {% for transaction in recent_transactions %}
 
-            <p>{{ transaction.description or "No description" }}</p>
+                <div class="transaction-item">
 
-            <small>{{ transaction.transaction_date }}</small>
-        </div>
+                    <div class="transaction-details">
+                        <h4>{{ transaction.category }}</h4>
 
-        <strong>
-            {% if transaction.transaction_type == "Income" %}
-                + ₹{{ "%.2f"|format(transaction.amount|float) }}
-            {% else %}
-                - ₹{{ "%.2f"|format(transaction.amount|float) }}
-            {% endif %}
-        </strong>
+                        <p>
+                            {{ transaction.description or "No description" }}
+                        </p>
+
+                        <small>
+                            {{ transaction.transaction_date }}
+                        </small>
+                    </div>
+
+                    <strong class="{% if transaction.transaction_type == 'Income' %}income-amount{% else %}expense-amount{% endif %}">
+                        {% if transaction.transaction_type == "Income" %}
+                            + ₹{{ "%.2f"|format(transaction.amount|float) }}
+                        {% else %}
+                            - ₹{{ "%.2f"|format(transaction.amount|float) }}
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No transactions yet.</p>
+
+        {% endif %}
 
     </div>
-    {% endfor %}
 
-{% else %}
-
-    <p>No transactions yet.</p>
-
-{% endif %}</span>
-                <span>₹0.00</span>
-            </div>
-
-        </section>
+</section>
 
     </main>
 
