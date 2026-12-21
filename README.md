@@ -16,6 +16,28 @@ SecureSpend is a web-based personal finance management application built using P
 - Password Security: Password hashing and password change functionality.
 - CSRF Protection: Protects forms against Cross-Site Request Forgery.
 - Input Validation: Validates user inputs before database operations.
+  
+  ---
+
+# Application Screenshots
+
+🔐 Login Page
+![Login Page](screenshots/login.png)
+
+📊 Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+💰 Income Management
+![Income Management](screenshots/income.png)
+
+💸 Expense Management
+![Expense Management](screenshots/expenses.png)
+
+📈 Financial Analytics
+![Analytics](screenshots/analytics.png)
+
+⚙️ Settings
+![Settings](screenshots/settings.png)
 
 🛠️ Technologies Used
 
