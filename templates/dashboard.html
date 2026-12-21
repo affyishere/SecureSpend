@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureSpend | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">SecureSpend</div>
+
+        <nav class="nav-menu">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/income">Income</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/account">Account</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/settings">Settings</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Welcome back, {{ name }}!</h1>
+                <p>Here's your financial overview.</p>
+            </div>
+
+            <a href="/logout">Logout</a>
+        </header>
+
+
+        <!-- Financial Cards -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Balance</h3>
+                <h2 class="balance">₹{{ "%.2f"|format(balance|float) }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <h2 class="income">₹{{ "%.2f"|format(total_income|float) }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 class="expense">₹{{ "%.2f"|format(total_expenses|float) }}</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Recent Transactions -->
+        <section class="transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <div class="transaction-row">
+                <span>{% if recent_transactions %}
+
+    {% for transaction in recent_transactions %}
+    <div class="transaction-item">
+
+        <div>
+            <h4>{{ transaction.category }}</h4>
+
+            <p>{{ transaction.description or "No description" }}</p>
+
+            <small>{{ transaction.transaction_date }}</small>
+        </div>
+
+        <strong>
+            {% if transaction.transaction_type == "Income" %}
+                + ₹{{ "%.2f"|format(transaction.amount|float) }}
+            {% else %}
+                - ₹{{ "%.2f"|format(transaction.amount|float) }}
+            {% endif %}
+        </strong>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <p>No transactions yet.</p>
+
+{% endif %}</span>
+                <span>₹0.00</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

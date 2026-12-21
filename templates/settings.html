@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureSpend | Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">SecureSpend</div>
+
+        <nav class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/income">Income</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/account">Account</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/settings" class="active">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Settings</h1>
+                <p>Customize your SecureSpend experience.</p>
+            </div>
+            <a href="/logout">Logout</a>
+        </header>
+
+        <section class="transactions">
+            <h2>General Preferences</h2>
+
+            <div class="transaction-row">
+                <span>
+                    <strong>Currency</strong><br>
+                    <small>Default display currency</small>
+                </span>
+                <strong>Indian Rupee (₹)</strong>
+            </div>
+
+            <div class="transaction-row">
+                <span>
+                    <strong>Appearance</strong><br>
+                    <small>Application theme</small>
+                </span>
+                <strong>Dark Mode</strong>
+            </div>
+        </section>
+
+        <section class="transactions" style="margin-top: 25px;">
+            <h2>Account & Security</h2>
+
+            <div class="transaction-row">
+                <span>
+                    <strong>Profile</strong><br>
+                    <small>Manage your personal details</small>
+                </span>
+                <a href="/account" class="action-btn">Manage</a>
+            </div>
+
+            <div class="transaction-row">
+                <span>
+                    <strong>Password</strong><br>
+                    <small>Change your account password</small>
+                </span>
+                <a href="/change-password" class="action-btn">
+                    Change
+                </a>
+            </div>
+        </section>
+
+        <section class="transactions" style="margin-top: 25px;">
+            <h2>Session</h2>
+            <p>Logged in as {{ name }}</p>
+            <a href="/logout" class="delete-btn">Logout</a>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

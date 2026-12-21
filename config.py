@@ -1,0 +1,27 @@
+import pymysql
+from dotenv import load_dotenv
+import os
+
+load_dotenv(override=True)
+
+
+def get_db_connection():
+
+    try:
+        connection = pymysql.connect(
+            host=os.getenv("DB_HOST"),
+            user=os.getenv("DB_USER"),
+            password=os.getenv("DB_PASSWORD"),
+            database=os.getenv("DB_NAME"),
+            cursorclass=pymysql.cursors.DictCursor,
+            connect_timeout=10,
+            read_timeout=10,
+            write_timeout=10,
+            autocommit=False
+        )
+
+        return connection
+
+    except pymysql.MySQLError as error:
+        print("Database connection error:", error)
+        raise

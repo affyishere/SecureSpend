@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureSpend | Account</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">SecureSpend</div>
+
+        <nav class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/income">Income</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/account" class="active">Account</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/settings">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>My Account</h1>
+                <p>Manage your personal information.</p>
+            </div>
+
+            <a href="/logout">Logout</a>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="transactions">
+
+            <h2>Profile Information</h2>
+
+            <form method="POST" action="/account"
+                  class="transaction-form">
+
+                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ user.name }}"
+                    maxlength="100"
+                    required
+                >
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ user.email }}"
+                    maxlength="150"
+                    required
+                >
+
+                <label>Account Created</label>
+                <input
+                    type="text"
+                    value="{{ user.created_at }}"
+                    disabled
+                >
+
+                <button type="submit">
+                    Update Profile
+                </button>
+
+            </form>
+
+        </section>
+
+    <section class="transactions" style="margin-top: 25px;">
+    <h2>Security</h2>
+    <p>Update your account password regularly.</p>
+
+    <a href="/change-password" class="action-btn">
+        Change Password
+    </a>
+</section>
+
+    </main>
+</div>
+
+</body>
+</html>
