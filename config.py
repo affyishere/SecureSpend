@@ -2,12 +2,15 @@ import pymysql
 from dotenv import load_dotenv
 import os
 
-load_dotenv(override=True)
+load_dotenv()
 
 
 def get_db_connection():
 
     try:
+        print("DB_HOST:", repr(os.getenv("DB_HOST")))
+        print("DB_PORT:", repr(os.getenv("DB_PORT")))
+
         connection = pymysql.connect(
             host=os.getenv("DB_HOST"),
             port=int(os.getenv("DB_PORT", 3306)),
