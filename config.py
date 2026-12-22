@@ -10,7 +10,8 @@ def get_db_connection():
     try:
         print("DB_HOST:", repr(os.getenv("DB_HOST")))
         print("DB_PORT:", repr(os.getenv("DB_PORT")))
-
+        print("DB_USER:", repr(os.getenv("DB_USER")))
+        print("DB_PASSWORD_SET:", bool(os.getenv("DB_PASSWORD")))
         connection = pymysql.connect(
             host=os.getenv("DB_HOST"),
             port=int(os.getenv("DB_PORT", 3306)),
