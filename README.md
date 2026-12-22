@@ -4,6 +4,12 @@ A Personal Finance and Expense Management System
 
 SecureSpend is a web-based personal finance management application built using Python Flask and MySQL. It helps users record income, track expenses, manage their accounts, and understand their spending habits through visual analytics.
 
+# Live Demo
+
+[Visit SecureSpend](https://securespend-production.up.railway.app)
+
+Explore the deployed application and its features.
+
 🚀 Features
 
 - Dashboard: View total income, expenses, balance, and recent transactions.
